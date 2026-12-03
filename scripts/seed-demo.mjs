@@ -1,6 +1,6 @@
 // Seeds a DEMO account with fictional deals (555-01xx numbers are reserved for fiction). Local database only.
 import fs from 'node:fs';
-if (process.env.DATABASE_URL) { console.error('Refusing to seed demo data into a real database.'); process.exit(1); }
+if (process.env.DATABASE_URL || process.env.POSTGRES_URL) { console.error('Refusing to seed demo data into a real database.'); process.exit(1); }
 fs.rmSync('.localdb', { recursive: true, force: true });
 const { q, one } = await import('../lib/db.js');
 const E = await import('../lib/engine.js');
